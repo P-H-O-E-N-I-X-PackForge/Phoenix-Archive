@@ -71,6 +71,15 @@ public class ArchiveClient {
         ArchiveShaderManager.ensureDefault(TORN_PAGE_SHADER_ID, TORN_PAGE_SHADER_SOURCE);
 
         BlockParserRegistry.DEFAULT.registerFirst(new ArchiveConditionalBlockParser());
+        net.phoenixvine.wiki.client.model.ClickActions.register("entry",
+                new net.phoenixvine.wiki.client.model.ClickActions.Action(true,
+                        () -> new java.util.TreeSet<>(
+                                net.phoenix_archives.phoenix_archive.api.LoreDataLoader.LORE_ENTRIES.values()
+                                        .stream().map(e -> e.id()).toList()),
+                        (id, parent) -> net.phoenix_archives.phoenix_archive.api.LoreDataLoader.LORE_ENTRIES
+                                .values().stream().filter(e -> e.id().equals(id)).findFirst()
+                                .ifPresent(e -> net.minecraft.client.Minecraft.getInstance()
+                                        .setScreen(new ArchiveScreen(parent, e)))));
         LinkTargetHandler.registerScheme("quest:");
 
         registerHudBar(mc);

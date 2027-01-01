@@ -348,6 +348,18 @@ public class ArchiveEditorScreen extends Screen {
         lockedContentBox.setValueListener(v -> isDirty = true);
         this.addRenderableWidget(lockedContentBox);
 
+        this.addRenderableWidget(ArchiveButton.create(Component.literal("3D"), b -> {
+            updateSavedValues();
+            this.minecraft.setScreen(new net.phoenixvine.wiki.client.model.ModelBlockScreen(this,
+                    this.savedContent, text -> {
+                        this.savedContent = text;
+                        if (this.contentBox != null) this.contentBox.setValue(text);
+                        this.isDirty = true;
+                    }));
+        }).bounds(termX, contentY + rowH + 2, termW, rowH)
+                .tooltip(Tooltip.create(Component.literal("Add or edit 3D models")))
+                .build());
+
         this.addRenderableWidget(ArchiveButton.create(Component.literal(termLabel), b -> {
             updateSavedValues();
             this.minecraft.setScreen(new TerminalInputScreen(this, "UNLOCKED_DATA", this.savedContent, (val) -> {

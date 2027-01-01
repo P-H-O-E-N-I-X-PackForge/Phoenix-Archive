@@ -128,8 +128,7 @@ dependencies {
     jarJar(implementation("net.phoenixvine.wiki:neoforge:${phoenix_wiki_version}")) {
         version { strictly "[${phoenix_wiki_version},)"; prefer phoenix_wiki_version }
     }
-    compileOnly "net.phoenixvine.chronicles:phoenix_chronicles-neoforge:${chronicles_version}"
-    localRuntime "net.phoenixvine.chronicles:phoenix_chronicles-neoforge:${chronicles_version}"
+    implementation "curse.maven:phoenix-chronicles-quests-1614113:10154867"
     compileOnly "curse.maven:phoenixs-chromatic-colors-1483210:${chromatic_file_id}"
     localRuntime "curse.maven:phoenixs-chromatic-colors-1483210:${chromatic_file_id}"
 
