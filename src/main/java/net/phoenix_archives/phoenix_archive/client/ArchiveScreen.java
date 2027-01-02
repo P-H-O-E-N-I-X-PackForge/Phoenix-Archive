@@ -192,6 +192,10 @@ public class ArchiveScreen extends Screen {
         this.init();
     }
 
+    LoreEntry shownEntry() {
+        return selectedEntry;
+    }
+
     public void refreshSelectedEntry(LoreEntry updated) {
         this.selectedEntry = updated;
         this.selectedCategory = updated.category();

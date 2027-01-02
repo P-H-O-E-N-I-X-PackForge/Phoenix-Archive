@@ -71,6 +71,7 @@ public class ArchiveClient {
         ArchiveShaderManager.ensureDefault(TORN_PAGE_SHADER_ID, TORN_PAGE_SHADER_SOURCE);
 
         BlockParserRegistry.DEFAULT.registerFirst(new ArchiveConditionalBlockParser());
+        net.phoenixvine.wiki.client.model.ModelViews.setEditor(new ArchiveModelEditing());
         net.phoenixvine.wiki.client.model.ClickActions.register("entry",
                 new net.phoenixvine.wiki.client.model.ClickActions.Action(true,
                         () -> new java.util.TreeSet<>(

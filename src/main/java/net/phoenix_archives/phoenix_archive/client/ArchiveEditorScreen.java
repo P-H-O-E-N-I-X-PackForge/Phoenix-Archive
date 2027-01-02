@@ -32,8 +32,6 @@ import java.util.*;
 
 public class ArchiveEditorScreen extends Screen {
 
-    @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {}
 
     private final LoreEntry editingEntry;
     private final String initialCategory;
@@ -350,7 +348,7 @@ public class ArchiveEditorScreen extends Screen {
 
         this.addRenderableWidget(ArchiveButton.create(Component.literal("3D"), b -> {
             updateSavedValues();
-            this.minecraft.setScreen(new net.phoenixvine.wiki.client.model.ModelBlockScreen(this,
+            this.minecraft.setScreen(new ArchiveModelScreen(this,
                     this.savedContent, text -> {
                         this.savedContent = text;
                         if (this.contentBox != null) this.contentBox.setValue(text);
